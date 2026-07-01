@@ -542,4 +542,5 @@ void CProject1Dlg::UpdateEdgeImage()
 	}
 
 	Invalidate(FALSE);
+	I need to get off work
 }
