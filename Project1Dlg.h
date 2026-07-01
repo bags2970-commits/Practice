@@ -5,6 +5,7 @@
 #pragma once
 
 #include <atlimage.h>
+#include <vector>
 
 
 // CProject1Dlg 대화 상자
@@ -26,7 +27,9 @@ public:
 // 구현입니다.
 protected:
 	HICON m_hIcon;
-	CImage m_image;
+	CImage m_originalImage;
+	CImage m_edgeImage;
+	bool m_updatingThreshold;
 
 	// 생성된 메시지 맵 함수
 	virtual BOOL OnInitDialog();
@@ -34,5 +37,18 @@ protected:
 	afx_msg void OnPaint();
 	afx_msg HCURSOR OnQueryDragIcon();
 	afx_msg void OnBnClickedButtonLoadImage();
+	afx_msg void OnBnClickedButtonEdgeDetect();
+	afx_msg void OnBnClickedEdgeOption();
+	afx_msg void OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar);
+	afx_msg void OnEnChangeEditThreshold();
+	void DrawImageInControl(UINT controlID, CImage& image);
+	void UpdateEdgeImage();
+	int GetThresholdValue() const;
+	void SetThresholdValue(int value, bool updateSlider, bool updateEdit);
+	void BuildGrayImage(std::vector<int>& gray, int width, int height);
+	void ApplyCannyEdges(const std::vector<int>& gray, int width, int height, int threshold, std::vector<BYTE>& edges);
+	void ApplySobelEdges(const std::vector<int>& gray, int width, int height, int threshold, std::vector<BYTE>& edges);
+	void ApplyLaplacianEdges(const std::vector<int>& gray, int width, int height, int threshold, std::vector<BYTE>& edges);
+	void ApplyLogEdges(const std::vector<int>& gray, int width, int height, int threshold, std::vector<BYTE>& edges);
 	DECLARE_MESSAGE_MAP()
 };
